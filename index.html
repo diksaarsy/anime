@@ -1,394 +1,521 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Perpustakaan Anime</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <style>
-    .star-rating {
-      color: gold;
-      font-size: 1.2em;
-    }
-    body.dark-mode {
-      background-color: #121212 !important;
-      color: #f1f1f1 !important;
-    }
-    .card.dark-mode,
-    .modal-content.dark-mode {
-      background-color: #1e1e1e;
-      color: white;
-    }
-    .navbar.dark-mode,
-    .footer.dark-mode {
-      background-color: #000 !important;
-    }
-    .iklan-card {
-      height: 280px;           
-      overflow: hidden;
-    }
-    .iklan-card img {
-      height: 130px;
-      object-fit: cover;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perpustakaan Anime</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+transition:0.3s;
+}
+
+.star-rating{
+color:gold;
+font-size:1.2em;
+}
+
+.iklan-card{
+height:280px;
+overflow:hidden;
+}
+
+.iklan-card img{
+height:130px;
+object-fit:cover;
+}
+
+/* DARK MODE */
+
+body.dark-mode{
+background:#121212;
+color:#f1f1f1;
+}
+
+body.dark-mode .bg-light{
+background:#1a1a1a !important;
+}
+
+body.dark-mode .bg-white{
+background:#181818 !important;
+}
+
+body.dark-mode .card{
+background:#1e1e1e;
+color:white;
+border:1px solid #333;
+}
+
+body.dark-mode .navbar{
+background:#000 !important;
+}
+
+body.dark-mode .footer{
+background:#000 !important;
+}
+
+body.dark-mode .modal-content{
+background:#1e1e1e;
+color:white;
+}
+
+@media (max-width:768px){
+
+.iklan-card{
+display:none;
+}
+
+#searchInput{
+width:90% !important;
+}
+
+}
+
 </style>
-
-    @media (max-width: 768px) {
-      #papanIklan {
-        display: none;
-      }
-    }
-  </style>
 </head>
+
 <body>
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
-      <a class="navbar-brand" href="#">🎥 Animelist</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarAnime">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarAnime">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="#">🏠 Beranda</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">📚 Koleksi</a></li>
-          <li class="nav-item"><a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">🔐 Login</a></li>
-        </ul>
-        <button id="themeToggle" class="btn btn-sm btn-outline-light ms-2">🌙 Dark Mode</button>
-      </div>
-    </div>
-  </nav>
 
-  <section class="bg-light py-5 text-center">
-    <div class="container">
-      <h1 class="display-5 fw-bold">Perpustakaan Anime</h1>
-      <p class="lead">Temukan dan nikmati berbagai anime favoritmu.</p>
-      <input type="text" id="searchInput" class="form-control w-50 mx-auto" placeholder="Cari anime..." onkeyup="searchAnime()" />
-    </div>
-  </section>
+<!-- NAVBAR -->
 
-  <section class="py-4 bg-white">
-    <div class="container">
-      <h2 class="mb-3">Anime Terbaru</h2>
-      <div class="row row-cols-1 row-cols-md-4 g-3">
-        <div class="col">
-          <div class="card h-100">
-            <img src="img/solo leveling.jpg" class="card-img-top" alt="Solo Leveling" />
-            <div class="card-body">
-              <h5 class="card-title">Solo Leveling</h5>
-              <p class="card-text">Hunter lemah menjadi pemburu terkuat.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col">
-          <div class="card h-100">
-            <img src="img/bleach.jpg" class="card-img-top" alt="Bleach TYBW" />
-            <div class="card-body">
-              <h5 class="card-title">Bleach: TYBW</h5>
-              <p class="card-text">Kembalinya Ichigo menghadapi ancaman besar.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<div class="container">
 
-  <section class="py-5">
-    <div class="container">
-      <h2 class="mb-4">Koleksi Anime</h2>
-      <div class="row">
-        <div class="col-lg-9 col-md-8">
-          <div class="row row-cols-1 row-cols-md-2 g-4" id="animeList">
-            <div class="col anime-item">
-              <div class="card h-100">
-                <img src="img/demonslayer.webp" class="card-img-top" alt="Demon Slayer">
-                <div class="card-body">
-                  <h5 class="card-title">Demon Slayer</h5>
-                  <p class="card-text">Tanjiro Kamado memburu iblis demi menyelamatkan adiknya.</p>
-                  <div class="star-rating">★ ★ ★ ★ ☆</div>
-                </div>
-                <div class="card-footer d-flex justify-content-between">
-                  <button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#detailModal"
-                    onclick="loadAnimeDetail('Demon Slayer', 'Anime aksi bertema pemburu iblis dengan animasi memukau.', '★ ★ ★ ★ ☆')">Detail</button>
-                  <a href="#" class="btn btn-danger btn-sm">Tonton</a>
-                </div>
-              </div>
-            </div>
+<a class="navbar-brand" href="#">🎥 Animelist</a>
 
-            <div class="col anime-item">
-              <div class="card h-100">
-                <img src="img/attackontitan.webp" class="card-img-top" alt="Attack on Titan">
-                <div class="card-body">
-                  <h5 class="card-title">Attack on Titan</h5>
-                  <p class="card-text">Manusia melawan Titan untuk bertahan hidup di dunia brutal.</p>
-                  <div class="star-rating">★ ★ ★ ★ ☆</div>
-                </div>
-                <div class="card-footer d-flex justify-content-between">
-                  <button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#detailModal"
-                    onclick="loadAnimeDetail('Attack on Titan', 'Eren dan teman-temannya berjuang melawan Titan raksasa.', '★ ★ ★ ★ ☆')">Detail</button>
-                  <a href="#" class="btn btn-sm btn-danger">Tonton</a>
-                </div>
-              </div>
-            </div>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarAnime">
+<span class="navbar-toggler-icon"></span>
+</button>
 
-            <div class="col anime-item">
-              <div class="card h-100">
-                <img src="img/naruto.webp" class="card-img-top" alt="Naruto">
-                <div class="card-body">
-                  <h5 class="card-title">Naruto</h5>
-                  <p class="card-text">Ninja muda bercita-cita menjadi Hokage.</p>
-                  <div class="star-rating">★ ★ ★ ★ ☆</div>
-                </div>
-                <div class="card-footer d-flex justify-content-between">
-                  <button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#detailModal"
-                    onclick="loadAnimeDetail('Naruto', 'Ninja muda bercita-cita menjadi Hokage.', '★ ★ ★ ★ ☆')">Detail</button>
-                  <a href="#" class="btn btn-sm btn-danger">Tonton</a>
-                </div>
-              </div>
-            </div>
+<div class="collapse navbar-collapse" id="navbarAnime">
 
-            <div class="col anime-item">
-              <div class="card h-100">
-                <img src="img/One Piece.webp" class="card-img-top" alt="One Piece">
-                <div class="card-body">
-                  <h5 class="card-title">One Piece</h5>
-                  <p class="card-text">Petualangan bajak laut mencari harta karun legendaris.</p>
-                  <div class="star-rating">★ ★ ★ ★ ☆</div>
-                </div>
-                <div class="card-footer d-flex justify-content-between">
-                  <button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#detailModal"
-                    onclick="loadAnimeDetail('One Piece', 'Petualangan bajak laut mencari harta karun legendaris.', '★ ★ ★ ★ ☆')">Detail</button>
-                  <a href="#" class="btn btn-sm btn-danger">Tonton</a>
-                </div>
-              </div>
-            </div>
+<ul class="navbar-nav ms-auto">
 
-            <div class="col anime-item">
-              <div class="card h-100">
-                <img src="img/Bleach.webp" class="card-img-top" alt="Bleach">
-                <div class="card-body">
-                  <h5 class="card-title">Bleach</h5>
-                  <p class="card-text">Anak SMA menjadi Shinigami dan bertarung melawan roh jahat.</p>
-                  <div class="star-rating">★ ★ ★ ★ ☆</div>
-                </div>
-                <div class="card-footer d-flex justify-content-between">
-                  <button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#detailModal"
-                    onclick="loadAnimeDetail('Bleach', 'Anak SMA menjadi Shinigami dan bertarung melawan roh jahat.', '★ ★ ★ ★ ☆')">Detail</button>
-                  <a href="#" class="btn btn-sm btn-danger">Tonton</a>
-                </div>
-              </div>
-            </div>
+<li class="nav-item">
+<a class="nav-link" href="#">🏠 Beranda</a>
+</li>
 
-            <div class="col anime-item">
-              <div class="card h-100">
-                <img src="img/Jujutsu Kaisen.webp" class="card-img-top" alt="Jujutsu Kaisen">
-                <div class="card-body">
-                  <h5 class="card-title">Jujutsu Kaisen</h5>
-                  <p class="card-text">Pertarungan melawan kutukan mematikan.</p>
-                  <div class="star-rating">★ ★ ★ ★ ☆</div>
-                </div>
-                <div class="card-footer d-flex justify-content-between">
-                  <button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#detailModal"
-                    onclick="loadAnimeDetail('Jujutsu Kaisen', 'Pertarungan melawan kutukan mematikan.', '★ ★ ★ ★ ☆')">Detail</button>
-                  <a href="#" class="btn btn-sm btn-danger">Tonton</a>
-                </div>
-              </div>
-            </div>
+<li class="nav-item">
+<a class="nav-link" href="#">📚 Koleksi</a>
+</li>
 
-            <div class="col anime-item">
-              <div class="card h-100">
-                <img src="img/Spy x Family.webp" class="card-img-top" alt="Spy x Family">
-                <div class="card-body">
-                  <h5 class="card-title">Spy x Family</h5>
-                  <p class="card-text">Keluarga palsu yang penuh rahasia.</p>
-                  <div class="star-rating">★ ★ ★ ★ ☆</div>
-                </div>
-                <div class="card-footer d-flex justify-content-between">
-                  <button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#detailModal"
-                    onclick="loadAnimeDetail('Spy x Family', 'Keluarga palsu yang penuh rahasia.', '★ ★ ★ ★ ☆')">Detail</button>
-                  <a href="#" class="btn btn-sm btn-danger">Tonton</a>
-                </div>
-              </div>
-            </div>
+<li class="nav-item">
+<a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">🔐 Login</a>
+</li>
 
-            <div class="col anime-item">
-              <div class="card h-100">
-                <img src="img/My Hero Academia.webp" class="card-img-top" alt="My Hero Academia">
-                <div class="card-body">
-                  <h5 class="card-title">My Hero Academia</h5>
-                  <p class="card-text">Dunia dengan pahlawan super dan pelatihan di akademi.</p>
-                  <div class="star-rating">★ ★ ★ ★ ☆</div>
-                </div>
-                <div class="card-footer d-flex justify-content-between">
-                  <button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#detailModal"
-                    onclick="loadAnimeDetail('My Hero Academia', 'Dunia dengan pahlawan super dan pelatihan di akademi.', '★ ★ ★ ★ ☆')">Detail</button>
-                  <a href="#" class="btn btn-sm btn-danger">Tonton</a>
-                </div>
-              </div>
-            </div>
+</ul>
 
-            <div class="col anime-item">
-              <div class="card h-100">
-                <img src="img/Chainsaw Man.webp" class="card-img-top" alt="Chainsaw Man">
-                <div class="card-body">
-                  <h5 class="card-title">Chainsaw Man</h5>
-                  <p class="card-text">Anak muda dengan kekuatan iblis gergaji mesin.</p>
-                  <div class="star-rating">★ ★ ★ ★ ☆</div>
-                </div>
-                <div class="card-footer d-flex justify-content-between">
-                  <button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#detailModal"
-                    onclick="loadAnimeDetail('Chainsaw Man', 'Anak muda dengan kekuatan iblis gergaji mesin.', '★ ★ ★ ★ ☆')">Detail</button>
-                  <a href="#" class="btn btn-sm btn-danger">Tonton</a>
-                </div>
-              </div>
-            </div>
+<button id="themeToggle" class="btn btn-sm btn-outline-light ms-3">
+🌙 Dark Mode
+</button>
 
-            <div class="col anime-item">
-              <div class="card h-100">
-                <img src="img/Tokyo Revengers.webp" class="card-img-top" alt="Tokyo Revengers">
-                <div class="card-body">
-                  <h5 class="card-title">Tokyo Revengers</h5>
-                  <p class="card-text">Perjalanan waktu untuk menyelamatkan masa depan.</p>
-                  <div class="star-rating">★ ★ ★ ★ ☆</div>
-                </div>
-                <div class="card-footer d-flex justify-content-between">
-                  <button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#detailModal"
-                    onclick="loadAnimeDetail('Tokyo Revengers', 'Perjalanan waktu untuk menyelamatkan masa depan.', '★ ★ ★ ★ ☆')">Detail</button>
-                  <a href="#" class="btn btn-sm btn-danger">Tonton</a>
-                </div>
-              </div>
-            </div>
+</div>
+</div>
+</nav>
 
-            <div class="col anime-item">
-              <div class="card h-100">
-                <img src="img/Death Note.webp" class="card-img-top" alt="Death Note">
-                <div class="card-body">
-                  <h5 class="card-title">Death Note</h5>
-                  <p class="card-text">Buku kematian dan duel kecerdasan antara Light dan L.</p>
-                  <div class="star-rating">★ ★ ★ ★ ☆</div>
-                </div>
-                <div class="card-footer d-flex justify-content-between">
-                  <button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#detailModal"
-                    onclick="loadAnimeDetail('Death Note', 'Buku kematian dan duel kecerdasan antara Light dan L.', '★ ★ ★ ★ ☆')">Detail</button>
-                  <a href="#" class="btn btn-sm btn-danger">Tonton</a>
-                </div>
-              </div>
-            </div>
+<!-- HERO -->
 
-            <div class="col anime-item">
-              <div class="card h-100">
-                <img src="img/Sword Art Online.webp" class="card-img-top" alt="Sword Art Online">
-                <div class="card-body">
-                  <h5 class="card-title">Sword Art Online</h5>
-                  <p class="card-text">Petualangan VR game yang menjadi kenyataan.</p>
-                  <div class="star-rating">★ ★ ★ ★ ☆</div>
-                </div>
-                <div class="card-footer d-flex justify-content-between">
-                  <button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#detailModal"
-                    onclick="loadAnimeDetail('Sword Art Online', 'Petualangan VR game yang menjadi kenyataan.', '★ ★ ★ ★ ☆')">Detail</button>
-                  <a href="#" class="btn btn-sm btn-danger">Tonton</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+<section class="bg-light py-5 text-center">
 
-        <div class="col-lg-3 col-md-4 mt-4 mt-md-0">
-          <div class="card mb-4 iklan-card">
-            <img src="img/iklan1.jpg" class="card-img-top" alt="Iklan Promo">
-            <div class="card-body text-center">
-              <h5 class="card-title">SPRITE</h5>
-              <p class="card-text">nyatanya sprite aja</p>
-            </div>
-          </div>
-          <div class="card mb-4 iklan-card">
-            <img src="img/iklan2.jpg" class="card-img-top" alt="Iklan Promo">
-            <div class="card-body text-center">
-              <h5 class="card-title">MILO</h5>
-              <p class="card-text">rasanya lebih coklat</p>
-            </div>
-          </div>
-          <div class="card mb-4 iklan-card">
-            <img src="img/iklan3.jpg" class="card-img-top" alt="Iklan Promo">
-            <div class="card-body text-center">
-              <h5 class="card-title">NU</h5>
-              <p class="card-text">rasanya bikin nyaman</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<div class="container">
+
+<h1 class="display-5 fw-bold">
+Perpustakaan Anime
+</h1>
+
+<p class="lead">
+Temukan dan nikmati berbagai anime favoritmu
+</p>
+
+<input
+type="text"
+id="searchInput"
+class="form-control w-50 mx-auto"
+placeholder="Cari anime..."
+onkeyup="searchAnime()"
+/>
+
+</div>
+</section>
+
+<!-- ANIME TERBARU -->
+
+<section class="py-4 bg-white">
+
+<div class="container">
+
+<h2 class="mb-3">
+Anime Terbaru
+</h2>
+
+<div class="row row-cols-1 row-cols-md-4 g-3">
+
+<div class="col">
+
+<div class="card h-100">
+
+<img src="img/solo leveling.jpg" class="card-img-top">
+
+<div class="card-body">
+
+<h5 class="card-title">
+Solo Leveling
+</h5>
+
+<p class="card-text">
+Hunter lemah menjadi pemburu terkuat.
+</p>
+
+</div>
+</div>
+</div>
+
+<div class="col">
+
+<div class="card h-100">
+
+<img src="img/bleach.jpg" class="card-img-top">
+
+<div class="card-body">
+
+<h5 class="card-title">
+Bleach TYBW
+</h5>
+
+<p class="card-text">
+Kembalinya Ichigo menghadapi ancaman besar.
+</p>
+
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
 
 
-  <footer class="footer bg-dark text-white text-center py-3">
-    <small>&copy; 2025 Animelist - Semua Hak Dilindungi</small>
-  </footer>
+<!-- KOLEKSI ANIME -->
 
-  <div class="modal fade" id="detailModal" tabindex="-1">
-    <div class="modal-dialog">
-      <div class="modal-content" id="detailModalContent">
-        <div class="modal-header">
-          <h5 class="modal-title" id="animeTitle">Judul Anime</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body">
-          <p id="animeDesc">Deskripsi anime akan muncul di sini.</p>
-          <div id="animeRating" class="star-rating mt-2">★</div>
-        </div>
-      </div>
-    </div>
-  </div>
+<section class="py-5">
 
-  <div class="modal fade" id="loginModal" tabindex="-1">
-    <div class="modal-dialog">
-      <div class="modal-content" id="loginModalContent">
-        <div class="modal-header">
-          <h5 class="modal-title">Login Pengguna</h5>
-        </div>
-        <div class="modal-body">
-          <form>
-            <div class="mb-3">
-              <label for="username" class="form-label">Nama Pengguna</label>
-              <input type="text" class="form-control" id="username" placeholder="Masukkan username" />
-            </div>
-            <div class="mb-3">
-              <label for="password" class="form-label">Kata Sandi</label>
-              <input type="password" class="form-control" id="password" placeholder="Masukkan password" />
-            </div>
-            <button type="submit" class="btn btn-primary">Masuk</button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
-  
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    function loadAnimeDetail(title, desc, rating) {
-      document.getElementById("animeTitle").textContent = title;
-      document.getElementById("animeDesc").textContent = desc;
-      document.getElementById("animeRating").textContent = rating;
-    }
+<div class="container">
 
-    function searchAnime() {
-      const input = document.getElementById("searchInput").value.toLowerCase();
-      const items = document.querySelectorAll(".anime-item");
-      items.forEach(item => {
-        const title = item.querySelector(".card-title").textContent.toLowerCase();
-        item.style.display = title.includes(input) ? "block" : "none";
-      });
-    }
+<h2 class="mb-4">
+Koleksi Anime
+</h2>
 
-    document.getElementById("themeToggle").addEventListener("click", () => {
-      document.body.classList.toggle("dark-mode");
-      document.querySelectorAll(".card").forEach(c => c.classList.toggle("dark-mode"));
-      document.querySelector("nav").classList.toggle("dark-mode");
-      document.querySelector("footer").classList.toggle("dark-mode");
-      document.getElementById("detailModalContent").classList.toggle("dark-mode");
-      document.getElementById("loginModalContent").classList.toggle("dark-mode");
-      const themeBtn = document.getElementById("themeToggle");
-      themeBtn.innerText = document.body.classList.contains("dark-mode") ? "☀️ Light Mode" : "🌙 Dark Mode";
-    });
-  </script>
+<div class="row">
+
+<div class="col-lg-9 col-md-8">
+
+<div class="row row-cols-1 row-cols-md-2 g-4" id="animeList">
+
+<!-- DEMON SLAYER -->
+
+<div class="col anime-item">
+<div class="card h-100">
+<img src="img/demonslayer.webp" class="card-img-top">
+<div class="card-body">
+<h5 class="card-title">Demon Slayer</h5>
+<p class="card-text">Tanjiro Kamado memburu iblis demi menyelamatkan adiknya.</p>
+<div class="star-rating">★ ★ ★ ★ ☆</div>
+</div>
+<div class="card-footer d-flex justify-content-between">
+<button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#detailModal"
+onclick="loadAnimeDetail('Demon Slayer','Tanjiro memburu iblis demi adiknya','★ ★ ★ ★ ☆')">Detail</button>
+<a href="#" class="btn btn-danger btn-sm">Tonton</a>
+</div>
+</div>
+</div>
+
+<!-- ATTACK ON TITAN -->
+
+<div class="col anime-item">
+<div class="card h-100">
+<img src="img/attackontitan.webp" class="card-img-top">
+<div class="card-body">
+<h5 class="card-title">Attack on Titan</h5>
+<p class="card-text">Manusia melawan Titan untuk bertahan hidup.</p>
+<div class="star-rating">★ ★ ★ ★ ☆</div>
+</div>
+<div class="card-footer d-flex justify-content-between">
+<button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#detailModal"
+onclick="loadAnimeDetail('Attack on Titan','Perjuangan manusia melawan titan','★ ★ ★ ★ ☆')">Detail</button>
+<a href="#" class="btn btn-danger btn-sm">Tonton</a>
+</div>
+</div>
+</div>
+
+<!-- NARUTO -->
+
+<div class="col anime-item">
+<div class="card h-100">
+<img src="img/naruto.webp" class="card-img-top">
+<div class="card-body">
+<h5 class="card-title">Naruto</h5>
+<p class="card-text">Ninja muda bercita-cita menjadi Hokage.</p>
+<div class="star-rating">★ ★ ★ ★ ☆</div>
+</div>
+<div class="card-footer d-flex justify-content-between">
+<button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#detailModal"
+onclick="loadAnimeDetail('Naruto','Perjalanan ninja menjadi Hokage','★ ★ ★ ★ ☆')">Detail</button>
+<a href="#" class="btn btn-danger btn-sm">Tonton</a>
+</div>
+</div>
+</div>
+
+<!-- ONE PIECE -->
+
+<div class="col anime-item">
+<div class="card h-100">
+<img src="img/One Piece.webp" class="card-img-top">
+<div class="card-body">
+<h5 class="card-title">One Piece</h5>
+<p class="card-text">Petualangan bajak laut mencari harta karun legendaris.</p>
+<div class="star-rating">★ ★ ★ ★ ☆</div>
+</div>
+<div class="card-footer d-flex justify-content-between">
+<button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#detailModal"
+onclick="loadAnimeDetail('One Piece','Petualangan Luffy mencari One Piece','★ ★ ★ ★ ☆')">Detail</button>
+<a href="#" class="btn btn-danger btn-sm">Tonton</a>
+</div>
+</div>
+</div>
+
+<!-- BLEACH -->
+
+<div class="col anime-item">
+<div class="card h-100">
+<img src="img/Bleach.webp" class="card-img-top">
+<div class="card-body">
+<h5 class="card-title">Bleach</h5>
+<p class="card-text">Anak SMA menjadi Shinigami.</p>
+<div class="star-rating">★ ★ ★ ★ ☆</div>
+</div>
+<div class="card-footer d-flex justify-content-between">
+<button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#detailModal"
+onclick="loadAnimeDetail('Bleach','Ichigo menjadi shinigami','★ ★ ★ ★ ☆')">Detail</button>
+<a href="#" class="btn btn-danger btn-sm">Tonton</a>
+</div>
+</div>
+</div>
+
+<!-- JUJUTSU -->
+
+<div class="col anime-item">
+<div class="card h-100">
+<img src="img/Jujutsu Kaisen.webp" class="card-img-top">
+<div class="card-body">
+<h5 class="card-title">Jujutsu Kaisen</h5>
+<p class="card-text">Pertarungan melawan kutukan mematikan.</p>
+<div class="star-rating">★ ★ ★ ★ ☆</div>
+</div>
+<div class="card-footer d-flex justify-content-between">
+<button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#detailModal"
+onclick="loadAnimeDetail('Jujutsu Kaisen','Pertarungan melawan kutukan','★ ★ ★ ★ ☆')">Detail</button>
+<a href="#" class="btn btn-danger btn-sm">Tonton</a>
+</div>
+</div>
+</div>
+
+<!-- SPY FAMILY -->
+
+<div class="col anime-item">
+<div class="card h-100">
+<img src="img/Spy x Family.webp" class="card-img-top">
+<div class="card-body">
+<h5 class="card-title">Spy x Family</h5>
+<p class="card-text">Keluarga palsu penuh rahasia.</p>
+<div class="star-rating">★ ★ ★ ★ ☆</div>
+</div>
+<div class="card-footer d-flex justify-content-between">
+<button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#detailModal"
+onclick="loadAnimeDetail('Spy x Family','Keluarga mata-mata','★ ★ ★ ★ ☆')">Detail</button>
+<a href="#" class="btn btn-danger btn-sm">Tonton</a>
+</div>
+</div>
+</div>
+
+<!-- MY HERO -->
+
+<div class="col anime-item">
+<div class="card h-100">
+<img src="img/My Hero Academia.webp" class="card-img-top">
+<div class="card-body">
+<h5 class="card-title">My Hero Academia</h5>
+<p class="card-text">Dunia dengan pahlawan super.</p>
+<div class="star-rating">★ ★ ★ ★ ☆</div>
+</div>
+<div class="card-footer d-flex justify-content-between">
+<button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#detailModal"
+onclick="loadAnimeDetail('My Hero Academia','Akademi pahlawan','★ ★ ★ ★ ☆')">Detail</button>
+<a href="#" class="btn btn-danger btn-sm">Tonton</a>
+</div>
+</div>
+</div>
+
+<!-- CHAINSAW -->
+
+<div class="col anime-item">
+<div class="card h-100">
+<img src="img/Chainsaw Man.webp" class="card-img-top">
+<div class="card-body">
+<h5 class="card-title">Chainsaw Man</h5>
+<p class="card-text">Pemuda dengan kekuatan iblis gergaji.</p>
+<div class="star-rating">★ ★ ★ ★ ☆</div>
+</div>
+<div class="card-footer d-flex justify-content-between">
+<button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#detailModal"
+onclick="loadAnimeDetail('Chainsaw Man','Kekuatan iblis gergaji','★ ★ ★ ★ ☆')">Detail</button>
+<a href="#" class="btn btn-danger btn-sm">Tonton</a>
+</div>
+</div>
+</div>
+
+<!-- TOKYO REVENGERS -->
+
+<div class="col anime-item">
+<div class="card h-100">
+<img src="img/Tokyo Revengers.webp" class="card-img-top">
+<div class="card-body">
+<h5 class="card-title">Tokyo Revengers</h5>
+<p class="card-text">Perjalanan waktu menyelamatkan masa depan.</p>
+<div class="star-rating">★ ★ ★ ★ ☆</div>
+</div>
+<div class="card-footer d-flex justify-content-between">
+<button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#detailModal"
+onclick="loadAnimeDetail('Tokyo Revengers','Perjalanan waktu geng Tokyo','★ ★ ★ ★ ☆')">Detail</button>
+<a href="#" class="btn btn-danger btn-sm">Tonton</a>
+</div>
+</div>
+</div>
+
+<!-- DEATH NOTE -->
+
+<div class="col anime-item">
+<div class="card h-100">
+<img src="img/Death Note.webp" class="card-img-top">
+<div class="card-body">
+<h5 class="card-title">Death Note</h5>
+<p class="card-text">Buku kematian dan duel kecerdasan.</p>
+<div class="star-rating">★ ★ ★ ★ ☆</div>
+</div>
+<div class="card-footer d-flex justify-content-between">
+<button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#detailModal"
+onclick="loadAnimeDetail('Death Note','Light vs L','★ ★ ★ ★ ☆')">Detail</button>
+<a href="#" class="btn btn-danger btn-sm">Tonton</a>
+</div>
+</div>
+</div>
+
+<!-- SAO -->
+
+<div class="col anime-item">
+<div class="card h-100">
+<img src="img/Sword Art Online.webp" class="card-img-top">
+<div class="card-body">
+<h5 class="card-title">Sword Art Online</h5>
+<p class="card-text">Game VR menjadi kenyataan.</p>
+<div class="star-rating">★ ★ ★ ★ ☆</div>
+</div>
+<div class="card-footer d-flex justify-content-between">
+<button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#detailModal"
+onclick="loadAnimeDetail('Sword Art Online','Petualangan VR','★ ★ ★ ★ ☆')">Detail</button>
+<a href="#" class="btn btn-danger btn-sm">Tonton</a>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- IKLAN -->
+
+<div class="col-lg-3 col-md-4">
+
+<div class="card mb-4 iklan-card">
+<img src="img/iklan1.jpg" class="card-img-top">
+<div class="card-body text-center">
+<h5>SPRITE</h5>
+<p>nyatanya sprite aja</p>
+</div>
+</div>
+
+<div class="card mb-4 iklan-card">
+<img src="img/iklan2.jpg" class="card-img-top">
+<div class="card-body text-center">
+<h5>MILO</h5>
+<p>rasanya lebih coklat</p>
+</div>
+</div>
+
+<div class="card mb-4 iklan-card">
+<img src="img/iklan3.jpg" class="card-img-top">
+<div class="card-body text-center">
+<h5>NU</h5>
+<p>rasanya bikin nyaman</p>
+</div>
+</div>
+
+</div>
+
+</div>
+</div>
+</section>
+
+<footer class="footer bg-dark text-white text-center py-3">
+<small>© 2025 Animelist</small>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+function loadAnimeDetail(title,desc,rating){
+document.getElementById("animeTitle").innerText=title
+document.getElementById("animeDesc").innerText=desc
+document.getElementById("animeRating").innerText=rating
+}
+
+function searchAnime(){
+
+let input=document.getElementById("searchInput").value.toLowerCase()
+
+let items=document.querySelectorAll(".anime-item")
+
+items.forEach(item=>{
+
+let title=item.querySelector(".card-title").innerText.toLowerCase()
+
+if(title.includes(input)){
+item.style.display=""
+}else{
+item.style.display="none"
+}
+
+})
+
+}
+
+document.getElementById("themeToggle").onclick=function(){
+
+document.body.classList.toggle("dark-mode")
+
+let btn=this
+
+if(document.body.classList.contains("dark-mode")){
+btn.innerText="☀ Light Mode"
+}else{
+btn.innerText="🌙 Dark Mode"
+}
+
+}
+
+</script>
+
 </body>
 </html>
